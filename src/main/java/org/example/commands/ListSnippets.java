@@ -34,6 +34,9 @@ public class ListSnippets implements Callable<Integer> {
                 j++;
             }
         }
+        if(j==1){
+            System.out.println("Nenhum Snippet encontrado");
+        }
         return 0;
     }
 

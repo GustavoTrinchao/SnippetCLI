@@ -12,11 +12,11 @@ import java.util.concurrent.Callable;
 @Command(name = "add", description = "Adiciona um snippet")
 public class Add implements Callable<Integer> {
 
-    @Parameters(index = "0", description = "Conteúdo do snippet")
-    private String text;
-
-    @Option(names = {"--name","-n"}, description = "nome do snipped")
+    @Parameters(index = "0", description = "nome do snipped")
     private String name;
+
+    @Option(names = {"--text","-t"}, description = "conteúdo do snippet")
+    private String text;
 
     @Option(names = "--tags", split = ",", description = "tags do snipped")
     private List<String> tags;
@@ -24,7 +24,12 @@ public class Add implements Callable<Integer> {
     private final JsonService jsonService = new JsonService();
     @Override
     public Integer call() {
+        if(name==null || name.isBlank()) {
+            System.err.println("Não é possivel criar snippet sem nome");
+            return 2;
+        }
         if(text==null || text.isBlank()) {
+            System.err.println("Não é possivel criar snippet sem texto");
             return 2;
         }
         Snippet snippet = new Snippet(name, text, tags);
