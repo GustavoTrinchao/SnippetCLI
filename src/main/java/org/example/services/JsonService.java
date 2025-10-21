@@ -9,7 +9,6 @@ import org.example.models.Snippet;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,17 +20,21 @@ public class JsonService {
 
     public void add(Snippet snippet) throws Exception {
         Path jsonFilePath = Paths.get(FILE_PATH);
-        Files.createDirectories(jsonFilePath.getParent());
-        System.out.println(jsonFilePath);
-        List<Snippet> snippets;
-
-        if(!Files.exists(jsonFilePath)){
-            snippets = new ArrayList<>();
-        }
-        else{
-            snippets = conversor.readValue(jsonFilePath.toFile(), new TypeReference<>(){});
-        }
+        List<Snippet> snippets = getSnippets(jsonFilePath);
         snippets.add(snippet);
         conversor.writerWithDefaultPrettyPrinter().writeValue(jsonFilePath.toFile(), snippets);
+    }
+    public List<Snippet> list() throws Exception {
+        Path jsonFilePath = Paths.get(FILE_PATH);
+        return getSnippets(jsonFilePath);
+    }
+    public List<Snippet> getSnippets(Path jsonFilePath) throws Exception {
+        if(Files.exists(jsonFilePath) && Files.size(jsonFilePath)>0) {
+            return conversor.readValue(jsonFilePath.toFile(), new TypeReference<>(){});
+        }
+        if(!Files.exists(jsonFilePath)){
+            Files.createDirectories(jsonFilePath.getParent());
+        }
+        return new ArrayList<>();
     }
 }
