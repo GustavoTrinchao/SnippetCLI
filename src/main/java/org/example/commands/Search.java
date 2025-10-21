@@ -2,7 +2,6 @@ package org.example.commands;
 
 import org.example.models.Snippet;
 import org.example.services.JsonService;
-import picocli.CommandLine.Parameters;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 

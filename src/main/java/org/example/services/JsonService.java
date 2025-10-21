@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.example.models.Snippet;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -37,4 +38,9 @@ public class JsonService {
         }
         return new ArrayList<>();
     }
+    public void save(List<Snippet> snippets) throws IOException {
+        Path jsonFilePath = Paths.get(FILE_PATH);
+        conversor.writerWithDefaultPrettyPrinter().writeValue(jsonFilePath.toFile(), snippets);
+    }
+
 }
