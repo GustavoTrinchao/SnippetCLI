@@ -17,7 +17,7 @@ public class JsonService {
 
     private ObjectMapper conversor = new ObjectMapper().registerModule(new JavaTimeModule())
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);;
-    private final String FILE_PATH = "/home/trinchao/self_projects/Snippet/data/snippets.json";
+    private final String FILE_PATH = "/home/trinchao/self_projects/SnippetCLI/data/snippets.json";
 
     public void add(Snippet snippet) throws Exception {
         Path jsonFilePath = Paths.get(FILE_PATH);

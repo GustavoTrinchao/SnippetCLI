@@ -15,9 +15,10 @@ public class Snippet {
 
     public Snippet() {}
 
-    public Snippet(String name, String text){
+    public Snippet(String name, String text, List<String> tags){
         this.name = name;
         this.text = text;
+        this.tags = tags;
         this.time = LocalDateTime.now(ZoneId.of("America/Sao_Paulo"));
 
     }

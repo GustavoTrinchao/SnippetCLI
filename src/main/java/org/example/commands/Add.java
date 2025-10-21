@@ -6,6 +6,7 @@ import picocli.CommandLine.Parameters;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
+import java.util.List;
 import java.util.concurrent.Callable;
 
 @Command(name = "add", description = "Adiciona um snippet")
@@ -17,16 +18,19 @@ public class Add implements Callable<Integer> {
     @Option(names = {"--name","-n"}, description = "nome do snipped")
     private String name;
 
+    @Option(names = "--tags", split = ",")
+    private List<String> tags;
+
     private final JsonService jsonService = new JsonService();
     @Override
     public Integer call() {
         if(text!=null && !text.isBlank()){
-            Snippet snippet = new Snippet(name, text);
+            Snippet snippet = new Snippet(name, text, tags);
             try {
                 jsonService.add(snippet);
                 return 0;
             } catch (Exception e) {
-                System.err.println("erro:"+ e.getMessage());
+                System.err.println("Error: "+ e.getMessage());
                 return 1;
             }
         }
