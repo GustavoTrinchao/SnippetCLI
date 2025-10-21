@@ -18,22 +18,22 @@ public class Add implements Callable<Integer> {
     @Option(names = {"--name","-n"}, description = "nome do snipped")
     private String name;
 
-    @Option(names = "--tags", split = ",")
+    @Option(names = "--tags", split = ",", description = "tags do snipped")
     private List<String> tags;
 
     private final JsonService jsonService = new JsonService();
     @Override
     public Integer call() {
-        if(text!=null && !text.isBlank()){
-            Snippet snippet = new Snippet(name, text, tags);
-            try {
-                jsonService.add(snippet);
-                return 0;
-            } catch (Exception e) {
-                System.err.println("Error: "+ e.getMessage());
-                return 1;
-            }
+        if(text==null || text.isBlank()) {
+            return 2;
         }
-        return 2;
+        Snippet snippet = new Snippet(name, text, tags);
+        try {
+            jsonService.add(snippet);
+            return 0;
+        } catch (Exception e) {
+            System.err.println("Error: "+ e.getMessage());
+            return 1;
+        }
     }
 }
